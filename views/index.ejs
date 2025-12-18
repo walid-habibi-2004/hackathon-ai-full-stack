@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - composants motherboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="/" class="logo">
+                    <img src="/images/logo.jpeg" alt="" style="width: 300px;">
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link active">Home</a></li>
+                    <li><a href="/products" class="nav-link">Products</a></li>
+
+                    <li><a href="/products/add" class="nav-link">Add Product</a></li>
+                    <% if (!user) { %>
+                        <li><a href="/auth" class="nav-link">Sign In</a></li>
+                    <% } else { %>
+                        <span>Welcome, <%= user.name %></span>
+                        <li><a href="/logout" class="nav-link" >Logout</a></li>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-wrapper">
+                <div class="hero-content">
+                    <h1 class="hero-title">Build Your Dream PC</h1>
+                    <p class="hero-description">
+                        Discover high-quality motherboard components including CPUs, RAM, GPUs, and chipsets.
+                        Everything you need to assemble or upgrade your PC in one place.
+                    </p>
+                    <a href="/products" class="btn btn-primary btn-hero">Browse Components</a>
+                </div>
+                <div class="hero-image">
+                    <img src="/images/hero-img.png" alt="Motherboard Components">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Our Store</h2>
+            <div class="about-content">
+                <p class="about-text">
+                    We specialize in genuine motherboard components for gamers, developers, and PC enthusiasts.
+                    Our mission is to provide reliable parts and an excellent shopping experience.
+                </p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">⚙️</div>
+                        <h3 class="feature-title">Quality Components</h3>
+                        <p class="feature-description">
+                            100% genuine CPUs, RAM, GPUs, and chipsets
+                        </p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💻</div>
+                        <h3 class="feature-title">Compatibility</h3>
+                        <p class="feature-description">
+                            Tested for Intel & AMD motherboards
+                        </p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🚚</div>
+                        <h3 class="feature-title">Fast Delivery</h3>
+                        <p class="feature-description">
+                            Secure packaging and nationwide shipping
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 composants motherboard. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - composants motherboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="/" class="logo">
+                    <img src="/images/logo.jpeg" alt="" style="width: 300px;">
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/products" class="nav-link">Products</a></li>
+                    <li><a href="/products/add" class="nav-link">Add Product</a></li>
+                    <li><a href="/auth" class="nav-link">Sign In</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="product-details">
+                <div class="product-details-wrapper">
+                    <div class="product-image-large">
+                        <img src="<%= product.imageUrl %>" alt="<%= product.name %>">
+                    </div>
+
+                    <div class="product-details-info">
+                        <h1 class="product-title">
+                            <%= product.name %>
+                        </h1>
+                        <p class="product-price-large">$<%= product.price %>
+                        </p>
+
+                        <div class="product-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Category:</span>
+                                <span class="meta-value">
+                                    <%= product.category %>
+                                </span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Color:</span>
+                                <span class="meta-value">
+                                    <%= product.color %>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="product-actions">
+                            <a href="/products" class="btn btn-primary">Back to Products</a>
+                            <form action="/delete/<%= product._id %>" method="post" style="display: inline; color: red;">
+                                <button class="delete" onclick="return confirm('are you sure ?')">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 composants motherboard. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

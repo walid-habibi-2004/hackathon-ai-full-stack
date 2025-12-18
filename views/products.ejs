@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - composants motherboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="/" class="logo">
+                    <img src="/images/logo.jpeg" alt="" style="width: 300px;">
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/products" class="nav-link active">Products</a></li>
+                    <li><a href="/products/add" class="nav-link">Add Product</a></li>
+                    <li><a href="/auth" class="nav-link">Sign In</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="filter-section">
+                <h2>Filter Products</h2>
+                <form class="filter-form" action="/products" method="GET">
+                    <div class="form-group">
+                        <label for="product-name">Product Name</label>
+                        <input type="text" id="product-name" name="name" placeholder="Enter product name"
+                            value="<%= typeof query !== 'undefined' ? query.name : '' %>">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="">All Categories</option>
+                            <option value="electronics" <%=query?.category==='electronics' ? 'selected' : '' %>
+                                >Electronics</option>
+                            <option value="ram" <%=query?.category==='ram' ? 'selected' : '' %>>Ram</option>
+                            <option value="processeur" <%=query?.category==='processeur' ? 'selected' : '' %>>Processeur
+                            </option>
+                            <option value="Condensateur" <%=query?.category==='Condensateur' ? 'selected' : '' %>
+                                >Condensateur</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="color">Color</label>
+                        <select id="color" name="color">
+                            <option value="">All Colors</option>
+                            <option value="red" <%=query?.color==='red' ? 'selected' : '' %>>Red</option>
+                            <option value="blue" <%=query?.color==='blue' ? 'selected' : '' %>>Blue</option>
+                            <option value="green" <%=query?.color==='green' ? 'selected' : '' %>>Green</option>
+                            <option value="black" <%=query?.color==='black' ? 'selected' : '' %>>Black</option>
+                            <option value="white" <%=query?.color==='white' ? 'selected' : '' %>>White</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </form>
+
+            </section>
+            <section class="products-section">
+                <h2>Our Products</h2>
+
+
+                <div class="products-grid">
+                    <% products.forEach(p=> { %>
+                        <article class="product-card">
+                            <div class="product-image">
+                                <img src="<%= p.imageUrl %>" alt="<%= p.name %>">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name">
+                                    <%= p.name %>
+                                </h3>
+                                <p class="product-price">DH <%= p.price %>
+                                </p>
+                                <a href="/products/<%= p._id %>" class="btn btn-secondary">View Details</a>
+                            </div>
+                        </article>
+                        <% }) %>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 composants motherboard. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
